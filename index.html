@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101522">
+  <meta name="description" content="Le guide francophone de Spider-Man : personnages, acteurs, films, séries animées et répliques cultes.">
+  <title>Spider-Man — Le guide du Tisseur</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f4f4f5;
+      --muted: #a9b0bd;
+      --night: #101522;
+      --panel: #171e2d;
+      --panel-light: #202a3b;
+      --red: #ef3548;
+      --blue: #4aa4ff;
+      --gold: #ffd166;
+      --line: #ffffff19;
+      --radius: 18px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--night); color: var(--ink); line-height: 1.65; }
+    a { color: inherit; }
+    button, input { font: inherit; }
+    .skip-link { position: absolute; left: -999px; top: 0; z-index: 20; padding: .7rem 1rem; background: white; color: #111; }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+    .topbar { position: sticky; z-index: 10; top: 0; border-bottom: 1px solid var(--line); background: #101522eF; backdrop-filter: blur(14px); }
+    .nav { width: min(1120px, calc(100% - 2rem)); margin: auto; min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { display: flex; align-items: center; gap: .7rem; font-weight: 900; letter-spacing: .08em; text-decoration: none; }
+    .brand-mark { display: grid; width: 35px; height: 35px; place-items: center; border-radius: 11px; background: var(--red); font-size: 1.2rem; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 1.15rem; }
+    .nav-links a { color: var(--muted); font-size: .88rem; text-decoration: none; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: white; }
+
+    .hero { position: relative; overflow: hidden; min-height: 510px; display: grid; align-items: center; background: radial-gradient(ellipse at 82% 48%, #ef354829 0, transparent 30%), radial-gradient(ellipse at 12% 90%, #287bd728 0, transparent 35%), linear-gradient(135deg, #121827 10%, #181d2b 60%, #251723); }
+    .hero::after { position: absolute; content: ""; inset: 0; opacity: .13; pointer-events: none; background-image: linear-gradient(30deg, transparent 48%, #fff 49%, transparent 50%), linear-gradient(150deg, transparent 48%, #fff 49%, transparent 50%); background-size: 58px 100px; mask-image: linear-gradient(90deg, transparent, black); }
+    .hero-inner { position: relative; z-index: 1; width: min(1120px, calc(100% - 2rem)); margin: auto; padding: 5rem 0; }
+    .eyebrow { color: var(--gold); font-size: .75rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    h1 { max-width: 720px; margin: .55rem 0 1rem; font-size: clamp(3rem, 8vw, 6.2rem); line-height: .98; letter-spacing: -.06em; }
+    h1 span { color: var(--red); }
+    .hero p { max-width: 620px; color: #d3d8e1; font-size: clamp(1rem, 2vw, 1.18rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
+    .button { display: inline-flex; min-height: 45px; align-items: center; justify-content: center; padding: .65rem 1.1rem; border: 1px solid var(--line); border-radius: 999px; background: #ffffff0a; color: var(--ink); font-weight: 750; text-decoration: none; transition: transform .2s, background .2s; }
+    .button.primary { border-color: var(--red); background: var(--red); }
+    .button:hover { transform: translateY(-2px); background: #ffffff20; }
+    .button.primary:hover { background: #d9253a; }
+
+    main { width: min(1120px, calc(100% - 2rem)); margin: auto; }
+    section { padding: 4.5rem 0 1rem; scroll-margin-top: 82px; }
+    .section-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.6rem; }
+    .section-heading h2 { margin: .2rem 0 0; font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.1; letter-spacing: -.04em; }
+    .section-heading p { max-width: 520px; margin: 0; color: var(--muted); }
+    .kicker { color: var(--red); font-size: .72rem; font-weight: 850; letter-spacing: .18em; text-transform: uppercase; }
+    .intro-card, .note { padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(120deg, #ef354817, #4aa4ff0b); color: #d8deea; }
+    .intro-card strong { color: white; }
+
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .card { padding: 1.2rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+    .card h3 { margin: 0 0 .45rem; font-size: 1.15rem; }
+    .card p { margin: .35rem 0; color: #c3cad5; }
+    .card .role { color: var(--muted); font-size: .88rem; }
+    .tag { display: inline-block; margin: .2rem .25rem .25rem 0; padding: .2rem .55rem; border: 1px solid var(--line); border-radius: 999px; color: #d7dce5; font-size: .72rem; font-weight: 700; }
+    .character-card { position: relative; overflow: hidden; }
+    .character-card::before { position: absolute; content: ""; width: 90px; height: 90px; right: -40px; top: -40px; border: 1px solid #ef354830; border-radius: 50%; box-shadow: 0 0 0 12px #ef354809, 0 0 0 25px #ef354806; }
+    .character-card h3 { position: relative; }
+
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin: 1.2rem 0; }
+    .filter { min-height: 39px; padding: .45rem .85rem; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; }
+    .filter[aria-pressed="true"] { border-color: var(--red); background: #ef354820; color: white; }
+    .search { width: min(100%, 290px); min-height: 39px; margin-left: auto; padding: .45rem .8rem; border: 1px solid var(--line); border-radius: 999px; outline: none; background: var(--panel); color: white; }
+    .search:focus { border-color: var(--blue); }
+    .film-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    .film { display: grid; grid-template-columns: 58px 1fr; gap: .9rem; padding: 1rem; border: 1px solid var(--line); border-radius: 15px; background: var(--panel); }
+    .film[hidden] { display: none; }
+    .year { display: grid; width: 58px; height: 58px; place-items: center; border-radius: 13px; background: #ef35481c; color: #ff8290; font-size: .85rem; font-weight: 900; }
+    .film h3 { margin: 0; font-size: 1rem; line-height: 1.35; }
+    .film p { margin: .35rem 0 0; color: var(--muted); font-size: .88rem; }
+    .film .tag { margin-top: .5rem; }
+    .no-results { grid-column: 1 / -1; color: var(--muted); }
+
+    .timeline { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+    .show { padding: 1rem 1.1rem; border-left: 3px solid var(--blue); border-radius: 0 14px 14px 0; background: var(--panel); }
+    .show h3 { margin: 0; font-size: 1rem; }
+    .show p { margin: .3rem 0 0; color: var(--muted); font-size: .9rem; }
+    .quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    blockquote { margin: 0; padding: 1.35rem; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg, var(--panel-light), var(--panel)); }
+    blockquote p { margin: 0; font-size: 1.15rem; font-weight: 750; }
+    blockquote cite { display: block; margin-top: .75rem; color: var(--muted); font-size: .83rem; font-style: normal; }
+    footer { margin-top: 5rem; padding: 2rem 1rem; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: .85rem; }
+    footer p { max-width: 800px; margin: .4rem auto; }
+    .fine-print { font-size: .76rem; }
+
+    @media (max-width: 760px) {
+      .nav { align-items: flex-start; flex-direction: column; padding: .8rem 0; }
+      .nav-links { gap: .5rem 1rem; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .film-list, .timeline, .quotes { grid-template-columns: 1fr; }
+      .search { margin-left: 0; }
+    }
+    @media (max-width: 480px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero { min-height: 460px; }
+      section { padding-top: 3.3rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="topbar">
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="brand" href="#" aria-label="Spider-Man, accueil"><span class="brand-mark" aria-hidden="true">✦</span> SPIDER-MAN</a>
+      <div class="nav-links">
+        <a href="#personnages">Personnages</a>
+        <a href="#films">Films</a>
+        <a href="#series">Séries</a>
+        <a href="#repliques">Répliques</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Le guide du Tisseur</div>
+      <h1>Un héros.<br><span>Mille visages.</span></h1>
+      <p>De Peter Parker à Miles Morales, explore les personnages, les acteurs, les films et les séries qui ont fait de Spider-Man un héros incontournable.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#films">Explorer les films <span aria-hidden="true"> →</span></a>
+        <a class="button" href="#personnages">Rencontrer les personnages</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="contenu">
+    <section id="personnages" aria-labelledby="characters-title">
+      <div class="section-heading">
+        <div><div class="kicker">Les visages du Spider-Verse</div><h2 id="characters-title">Personnages & acteurs</h2></div>
+        <p>Les interprètes changent selon les univers : prises de vues réelles, animation et aventures multiverselles.</p>
+      </div>
+      <div class="intro-card"><strong>Qui est Spider-Man ?</strong> Peter Parker est un étudiant new-yorkais mordu par une araignée radioactive. Il acquiert une force et une agilité extraordinaires, ainsi qu’un instinct d’araignée. Après une tragédie personnelle, il choisit de mettre ses pouvoirs au service des autres.</div>
+      <div class="grid" style="margin-top:1rem">
+        <article class="card character-card">
+          <h3>Peter Parker / Spider-Man</h3>
+          <p>Un jeune héros brillant, drôle et parfois maladroit, tiraillé entre sa vie quotidienne et son devoir. Il incarne l’idée que chacun peut faire la différence.</p>
+          <p class="role"><strong>À l’écran :</strong> Tobey Maguire, Andrew Garfield, Tom Holland et Nicholas Hammond (série télé).</p>
+          <span class="tag">Spider-Man</span><span class="tag">MCU</span><span class="tag">Sony</span>
+        </article>
+        <article class="card character-card">
+          <h3>Miles Morales</h3>
+          <p>Adolescent de Brooklyn, Miles découvre ses pouvoirs et cherche sa propre façon d’être Spider-Man. Son camouflage et ses décharges bioélectriques le distinguent de Peter.</p>
+          <p class="role"><strong>Voix originale :</strong> Shameik Moore au cinéma ; d’autres interprètes selon les séries et jeux.</p>
+          <span class="tag">Spider-Verse</span><span class="tag">Brooklyn</span>
+        </article>
+        <article class="card character-card">
+          <h3>Gwen Stacy / Spider-Woman</h3>
+          <p>Héroïne indépendante d’un univers parallèle, batteuse et combattante agile. Gwen devient une alliée essentielle de Miles à travers le multivers.</p>
+          <p class="role"><strong>Voix originale :</strong> Hailee Steinfeld (films Spider-Verse).</p>
+          <span class="tag">Spider-Gwen</span><span class="tag">Spider-Verse</span>
+        </article>
+        <article class="card character-card">
+          <h3>Mary Jane Watson</h3>
+          <p>Amie, confidente et grand amour de Peter selon les adaptations. Elle est tour à tour actrice, journaliste ou camarade de lycée.</p>
+          <p class="role"><strong>Interprètes :</strong> Kirsten Dunst (trilogie Raimi), Shailene Woodley (scènes coupées de Spider-Man 2), Zendaya (MJ dans le MCU).</p>
+          <span class="tag">MJ</span><span class="tag">Alliée</span>
+        </article>
+        <article class="card character-card">
+          <h3>May Parker</h3>
+          <p>La tante de Peter lui offre un foyer et des repères. Sa compassion et sa force tranquille aident Peter à prendre ses responsabilités.</p>
+          <p class="role"><strong>Interprètes :</strong> Rosemary Harris, Sally Field et Marisa Tomei au cinéma.</p>
+          <span class="tag">Famille</span><span class="tag">Mentor</span>
+        </article>
+        <article class="card character-card">
+          <h3>Les ennemis emblématiques</h3>
+          <p>Norman Osborn / Bouffon Vert, le Docteur Octopus, Venom, le Lézard, Electro, le Vautour et le Bouffon Vert de Harry Osborn ont chacun marqué une incarnation.</p>
+          <p class="role"><strong>Interprètes marquants :</strong> Willem Dafoe, Alfred Molina, James Franco, Topher Grace, Rhys Ifans, Jamie Foxx, Michael Keaton et Dane DeHaan.</p>
+          <span class="tag">Super-vilains</span><span class="tag">New York</span>
+        </article>
+      </div>
+      <div class="note" style="margin-top:1rem"><strong>Autres alliés :</strong> Harry Osborn (James Franco, puis Dane DeHaan), Gwen Stacy (Bryce Dallas Howard puis Emma Stone), Ned Leeds (Jacob Batalon), Flash Thompson (Joe Manganiello puis Tony Revolori), ainsi que J. Jonah Jameson, joué notamment par J. K. Simmons.</div>
+    </section>
+
+    <section id="films" aria-labelledby="films-title">
+      <div class="section-heading">
+        <div><div class="kicker">Du grand écran au multivers</div><h2 id="films-title">Les films Spider-Man</h2></div>
+        <p>Films cinéma et téléfilms mettant en scène Spider-Man, classés par année de sortie. Utilise les filtres ou cherche un titre, un acteur ou un personnage.</p>
+      </div>
+      <div class="toolbar" role="group" aria-label="Filtrer les films">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">Tous</button>
+        <button class="filter" type="button" data-filter="live" aria-pressed="false">Prises de vues réelles</button>
+        <button class="filter" type="button" data-filter="animated" aria-pressed="false">Animation</button>
+        <input class="search" id="film-search" type="search" placeholder="Rechercher un film, un acteur…" aria-label="Rechercher un film ou un acteur">
+      </div>
+      <div class="film-list" id="film-list">
+        <article class="film" data-kind="live"><div class="year">1977</div><div><h3>Spider-Man</h3><p>Téléfilm pilote de la série américaine. Nicholas Hammond joue Peter Parker, avec Robert F. Simon (J. Jonah Jameson) et Hilly Hicks (Joe Robertson).</p><span class="tag">Téléfilm</span><span class="tag">Nicholas Hammond</span></div></article>
+        <article class="film" data-kind="live"><div class="year">1978</div><div><h3>Spider-Man Strikes Back</h3><p>Montage cinéma d’épisodes de la série The Amazing Spider-Man. Nicholas Hammond reprend le rôle de Peter Parker.</p><span class="tag">Téléfilm compilé</span></div></article>
+        <article class="film" data-kind="live"><div class="year">1981</div><div><h3>Spider-Man: The Dragon’s Challenge</h3><p>Troisième aventure cinéma issue de la série télévisée, avec Nicholas Hammond en Spider-Man.</p><span class="tag">Téléfilm compilé</span></div></article>
+        <article class="film" data-kind="live"><div class="year">2002</div><div><h3>Spider-Man</h3><p>Peter Parker devient le héros de New York et affronte le Bouffon Vert. Tobey Maguire, Kirsten Dunst, Willem Dafoe, James Franco, Rosemary Harris et J. K. Simmons.</p><span class="tag">Trilogie Raimi</span><span class="tag">Tobey Maguire</span></div></article>
+        <article class="film" data-kind="live"><div class="year">2004</div><div><h3>Spider-Man 2</h3><p>Peter doute de sa vocation tandis que le Docteur Octopus menace la ville. Tobey Maguire, Kirsten Dunst, Alfred Molina, James Franco et Rosemary Harris.</p><span class="tag">Trilogie Raimi</span><span class="tag">Alfred Molina</span></div></article>
+        <article class="film" data-kind="live"><div class="year">2007</div><div><h3>Spider-Man 3</h3><p>Peter affronte Venom, l’Homme-sable et le nouveau Bouffon Vert. Tobey Maguire, Kirsten Dunst, James Franco, Thomas Haden Church et Topher Grace.</p><span class="tag">Trilogie Raimi</span></div></article>
+        <article class="film" data-kind="live"><div class="year">2012</div><div><h3>The Amazing Spider-Man</h3><p>Nouvelle origine, centrée sur Peter et Gwen Stacy. Andrew Garfield, Emma Stone, Rhys Ifans, Denis Leary et Sally Field.</p><span class="tag">Saga Amazing</span><span class="tag">Andrew Garfield</span></div></article>
+        <article class="film" data-kind="live"><div class="year">2014</div><div><h3>The Amazing Spider-Man 2 : Le Destin d’un héros</h3><p>Peter fait face à Electro et aux secrets des Osborn. Andrew Garfield, Emma Stone, Jamie Foxx, Dane DeHaan, Paul Giamatti et Sally Field.</p><span class="tag">Saga Amazing</span></div></article>
+        <article class="film" data-kind="live"><div class="year">2016</div><div><h3>Captain America: Civil War</h3><p>Première apparition de Spider-Man dans le MCU. Tom Holland incarne Peter Parker ; Zendaya et Jacob Batalon rejoindront sa saga solo.</p><span class="tag">MCU</span><span class="tag">Tom Holland</span></div></article>
+        <article class="film" data-kind="live"><div class="year">2017</div><div><h3>Spider-Man: Homecoming</h3><p>Peter tente de trouver sa place de héros après Civil War. Tom Holland, Michael Keaton, Zendaya, Jacob Batalon, Marisa Tomei et Robert Downey Jr.</p><span class="tag">MCU</span></div></article>
+        <article class="film" data-kind="live"><div class="year">2018</div><div><h3>Avengers: Infinity War</h3><p>Spider-Man rejoint les Avengers contre Thanos. Tom Holland partage l’affiche avec le vaste ensemble du MCU.</p><span class="tag">MCU</span><span class="tag">Tom Holland</span></div></article>
+        <article class="film" data-kind="animated"><div class="year">2018</div><div><h3>Spider-Man: New Generation (Into the Spider-Verse)</h3><p>Miles Morales rencontre des Spider-héros d’autres univers. Voix originales : Shameik Moore, Jake Johnson, Hailee Steinfeld, Mahershala Ali, Brian Tyree Henry et Nicolas Cage.</p><span class="tag">Animation</span><span class="tag">Miles Morales</span></div></article>
+        <article class="film" data-kind="live"><div class="year">2019</div><div><h3>Avengers: Endgame</h3><p>Peter Parker retrouve ses alliés dans la bataille finale contre Thanos. Tom Holland, avec les Avengers et les héros du MCU.</p><span class="tag">MCU</span></div></article>
+        <article class="film" data-kind="live"><div class="year">2019</div><div><h3>Spider-Man: Far From Home</h3><p>Peter part en voyage scolaire en Europe et rencontre Mysterio. Tom Holland, Zendaya, Jake Gyllenhaal, Jacob Batalon, Samuel L. Jackson et Marisa Tomei.</p><span class="tag">MCU</span><span class="tag">Mysterio</span></div></article>
+        <article class="film" data-kind="live"><div class="year">2021</div><div><h3>Spider-Man: No Way Home</h3><p>Le sort de Doctor Strange ouvre la porte au multivers. Tom Holland, Zendaya, Benedict Cumberbatch, Willem Dafoe, Alfred Molina, Jamie Foxx, Andrew Garfield et Tobey Maguire.</p><span class="tag">MCU</span><span class="tag">Multivers</span></div></article>
+        <article class="film" data-kind="animated"><div class="year">2023</div><div><h3>Spider-Man: Across the Spider-Verse</h3><p>Miles traverse le multivers et rencontre une communauté de Spider-héros. Voix originales : Shameik Moore, Hailee Steinfeld, Brian Tyree Henry, Jake Johnson, Issa Rae et Oscar Isaac.</p><span class="tag">Animation</span><span class="tag">Spider-Verse</span></div></article>
+        <article class="film" data-kind="live"><div class="year">2026</div><div><h3>Spider-Man: Brand New Day</h3><p>Nouvelle aventure cinéma de Peter Parker dans le MCU, avec Tom Holland dans le rôle de Spider-Man.</p><span class="tag">MCU</span><span class="tag">Tom Holland</span></div></article>
+      </div>
+      <p class="note" style="margin-top:1rem"><strong>À part :</strong> Venom, Venom: Let There Be Carnage, Morbius, Madame Web, Venom: The Last Dance et Kraven the Hunter appartiennent à l’univers adjacent de Sony. Spider-Man n’y est pas le héros à l’écran ; ils ne sont donc pas comptés dans la liste ci-dessus. <em>Spider-Man: Beyond the Spider-Verse</em> est annoncé, mais n’est pas inclus car il n’est pas encore sorti.</p>
+    </section>
+
+    <section id="series" aria-labelledby="series-title">
+      <div class="section-heading">
+        <div><div class="kicker">Séries live-action & animation</div><h2 id="series-title">Les séries à connaître</h2></div>
+        <p>Des aventures télévisées des années 1960 aux déclinaisons modernes du Spider-Verse.</p>
+      </div>
+      <h3>Prises de vues réelles</h3>
+      <div class="timeline">
+        <article class="show"><h3>Spidey Super Stories <span class="tag">1974–1977</span></h3><p>Segments humoristiques de l’émission éducative The Electric Company. Spider-Man est incarné par Danny Seagren.</p></article>
+        <article class="show"><h3>The Amazing Spider-Man <span class="tag">1977–1979</span></h3><p>Série américaine avec Nicholas Hammond dans le rôle de Peter Parker. Trois montages d’épisodes ont aussi été distribués comme téléfilms.</p></article>
+        <article class="show"><h3>Spider-Man (Supaidāman) <span class="tag">1978–1979</span></h3><p>Version tokusatsu japonaise de Toei : Shinji Tōdō joue Takuya Yamashiro, un héros inédit épaulé par un robot géant.</p></article>
+        <article class="show"><h3>Spider-Noir <span class="tag">2026</span></h3><p>Série en prises de vues réelles centrée sur une version vieillissante et désabusée du héros noir. Nicolas Cage reprend le personnage de Spider-Man Noir.</p></article>
+      </div>
+      <h3 style="margin-top:2rem">Séries animées</h3>
+      <div class="timeline">
+        <article class="show"><h3>Spider-Man <span class="tag">1967–1970</span></h3><p>La série classique à l’origine du célèbre thème musical « Spider-Man, Spider-Man… » ; voix de Paul Soles en version originale.</p></article>
+        <article class="show"><h3>Spider-Woman <span class="tag">1979–1980</span></h3><p>Spider-Man apparaît dans quelques épisodes aux côtés de Jessica Drew, héroïne de la série.</p></article>
+        <article class="show"><h3>Spider-Man et ses amis extraordinaires <span class="tag">1981–1983</span></h3><p>Peter partage ses aventures avec Firestar et Iceberg. Voix de Dan Gilvezan pour Spider-Man.</p></article>
+        <article class="show"><h3>Spider-Man <span class="tag">1981–1982</span></h3><p>Série animée autonome de courte durée, avec Ted Schwartz comme voix originale de Peter Parker.</p></article>
+        <article class="show"><h3>Spider-Man, l’Homme-Araignée <span class="tag">1994–1998</span></h3><p>Série culte qui adapte de nombreux ennemis et alliés des comics. Christopher Daniel Barnes prête sa voix à Peter.</p></article>
+        <article class="show"><h3>Spider-Man Unlimited <span class="tag">1999–2001</span></h3><p>Peter part sur une Terre alternative pour sauver John Jameson. Voix originale de Rino Romano.</p></article>
+        <article class="show"><h3>Spider-Man: The New Animated Series <span class="tag">2003</span></h3><p>Série en animation 3D inspirée du film de 2002, avec Neil Patrick Harris dans le rôle vocal de Peter.</p></article>
+        <article class="show"><h3>The Spectacular Spider-Man <span class="tag">2008–2009</span></h3><p>Très appréciée pour ses intrigues et ses personnages ; Josh Keaton interprète Peter Parker.</p></article>
+        <article class="show"><h3>Ultimate Spider-Man <span class="tag">2012–2017</span></h3><p>Peter est formé par le SHIELD et fait équipe avec d’autres jeunes héros. Voix de Drake Bell.</p></article>
+        <article class="show"><h3>Marvel’s Spider-Man <span class="tag">2017–2020</span></h3><p>Peter, Miles et Gwen se croisent dans une nouvelle série animée. Voix de Robbie Daymond pour Peter.</p></article>
+        <article class="show"><h3>Spidey et ses amis extraordinaires <span class="tag">2021–</span></h3><p>Série préscolaire où Peter, Miles et Gwen apprennent à agir en équipe. Voix de Benjamin Valic (Peter, saison 1).</p></article>
+        <article class="show"><h3>Your Friendly Neighborhood Spider-Man <span class="tag">2025–</span></h3><p>Série animée Marvel qui revisite les débuts de Peter dans une chronologie alternative. Voix originale de Hudson Thames.</p></article>
+      </div>
+    </section>
+
+    <section id="repliques" aria-labelledby="quotes-title">
+      <div class="section-heading">
+        <div><div class="kicker">Des mots qui restent</div><h2 id="quotes-title">Répliques cultes</h2></div>
+        <p>Quelques phrases courtes, souvent différentes selon le doublage français et la version originale.</p>
+      </div>
+      <div class="quotes">
+        <blockquote><p>« Un grand pouvoir implique de grandes responsabilités. »</p><cite>Oncle Ben — Spider-Man (2002), formulation française courante</cite></blockquote>
+        <blockquote><p>« I’m something of a scientist myself. »</p><cite>Norman Osborn — Spider-Man (2002), version originale</cite></blockquote>
+        <blockquote><p>« Pizza time ! »</p><cite>Peter Parker — Spider-Man 2 (2004), réplique de la version originale</cite></blockquote>
+        <blockquote><p>« Un saut de la foi. »</p><cite>Peter B. Parker — Spider-Man: New Generation (2018), traduction libre de la version originale</cite></blockquote>
+      </div>
+      <p class="note" style="margin-top:1rem">La phrase « Un grand pouvoir implique de grandes responsabilités » est surtout associée à l’oncle Ben, mais sa formulation et le moment où elle apparaît varient selon les adaptations.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Un guide de découverte consacré aux adaptations de Spider-Man au cinéma et à la télévision.</p>
+    <p class="fine-print">Spider-Man et les personnages cités appartiennent à leurs ayants droit respectifs. Les dates et distributions peuvent varier selon les territoires et les versions.</p>
+  </footer>
+  <script>
+    const filterButtons = document.querySelectorAll(".filter");
+    const films = [...document.querySelectorAll(".film")];
+    const searchInput = document.querySelector("#film-search");
+    let activeFilter = "all";
+
+    function updateFilms() {
+      const query = searchInput.value.trim().toLocaleLowerCase("fr");
+      let visibleCount = 0;
+      films.forEach((film) => {
+        const matchesFilter = activeFilter === "all" || film.dataset.kind === activeFilter;
+        const matchesQuery = film.textContent.toLocaleLowerCase("fr").includes(query);
+        film.hidden = !(matchesFilter && matchesQuery);
+        if (!film.hidden) visibleCount += 1;
+      });
+      let emptyMessage = document.querySelector(".no-results");
+      if (visibleCount === 0 && !emptyMessage) {
+        emptyMessage = document.createElement("p");
+        emptyMessage.className = "no-results";
+        emptyMessage.textContent = "Aucun film ne correspond à cette recherche.";
+        document.querySelector("#film-list").append(emptyMessage);
+      } else if (visibleCount > 0 && emptyMessage) {
+        emptyMessage.remove();
+      }
+    }
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        filterButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        updateFilms();
+      });
+    });
+    searchInput.addEventListener("input", updateFilms);
+  </script>
+</body>
+</html>
